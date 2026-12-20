@@ -3,9 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دليل ألعاب الحاسوب | مراجعات ومتطلبات التشغيل</title>
+    <title>DZGames | منصة ألعاب الحاسوب المتكاملة</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://googleapis.com" rel="stylesheet">
+    
+    <!-- ضعي كود إعلان Popunder من Adsterra هنا تحت هذا السطر -->
+    
 </head>
 <body>
 
@@ -13,32 +16,46 @@
         <div class="container nav-content">
             <h1 class="logo">🎮 <span>DZ</span>Games</h1>
             <nav>
-                <a href="#" class="active" onclick="filterGames('all', event)">الكل</a>
-                <a href="#" onclick="filterGames('low', event)">أجهزة ضعيفة</a>
-                <a href="#" onclick="filterGames('medium', event)">أجهزة متوسطة</a>
-                <a href="#" onclick="filterGames('action', event)">أكشن وتكتيك</a>
+                <a href="#" class="active" onclick="loadGamesByCategory('all', event)">الكل</a>
+                <a href="#" onclick="loadGamesByCategory('shooter', event)">تصويب وأكشن</a>
+                <a href="#" onclick="loadGamesByCategory('strategy', event)">استراتيجية</a>
+                <a href="#" onclick="loadGamesByCategory('mmorpg', event)">عالم مفتوح</a>
+                <a href="#" onclick="loadGamesByCategory('racing', event)">سباقات</a>
             </nav>
         </div>
     </header>
 
     <section class="hero">
         <div class="container">
-            <h2>اكتشف أفضل ألعاب الحاسوب المناسبة لجهازك</h2>
-            <p>مراجعات شاملة، أحجام التحميل، ومتطلبات التشغيل الدقيقة قبل التنزيل.</p>
+            <span class="hero-tag">🔥 قاعدة بيانات محدثة تلقائياً لألعاب الحاسوب</span>
+            <h2>اكتشف وحمّل أفضل ألعاب PC مجاناً وبشكل رسمي</h2>
+            <p>تصفح مئات الألعاب الحقيقية مع متطلبات التشغيل الدقيقة وروابط التحميل المباشرة.</p>
             <div class="search-box">
-                <input type="text" id="searchInput" placeholder="ابحث عن لعبة (مثال: Counter-Strike, GTA...)" onkeyup="searchGames()">
+                <input type="text" id="searchInput" placeholder="ابحث عن أي لعبة (مثال: Valorant, Overwatch, PUBG...)" onkeyup="searchGames()">
             </div>
         </div>
     </section>
 
-    <div class="container ad-banner">
-        <span>مساحة إعلانية (728x90) - جاهزة للربح</span>
+    <!-- مساحة إعلانية علوية (728x90) - ضعي كود Banner Adsterra داخل هذا الصندوق -->
+    <div class="container">
+        <div class="ad-container" id="ad-top">
+            <p class="ad-label">مساحة إعلانية (Adsterra Banner 728x90)</p>
+        </div>
     </div>
 
     <main class="container">
+        <div id="loader" class="loader">جاري جلب أحدث الألعاب من السيرفر... ⏳</div>
         <div id="gamesGrid" class="games-grid"></div>
     </main>
 
+    <!-- مساحة إعلانية سفلية (Native Banner) -->
+    <div class="container">
+        <div class="ad-container" id="ad-bottom">
+            <p class="ad-label">مساحة إعلانية (Adsterra Native Banner)</p>
+        </div>
+    </div>
+
+    <!-- نافذة تفاصيل اللعبة ومتطلبات التشغيل -->
     <div id="gameModal" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal()">&times;</span>
@@ -52,6 +69,8 @@
         </div>
     </footer>
 
+    <!-- ضعي كود إعلان Social Bar من Adsterra هنا قبل إغلاق body -->
+    
     <script src="script.js"></script>
 </body>
 </html>
