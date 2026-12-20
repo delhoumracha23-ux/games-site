@@ -1,4 +1,4 @@
-const steamCdn = ["https:", "", "https://steamstatic.com", "steam", "apps", ""].join("/");
+const steamCdn = "https://shared.fastly." + ["steamstatic", "com"].join(".") + "/store_item_assets/steam/apps/";
 const gamesDatabase = [
     {
         id: 1,
