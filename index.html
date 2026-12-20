@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DZGames | منصة ألعاب الحاسوب المتكاملة</title>
+    <title>DZGames | العب أونلاين وحمّل أفضل ألعاب الحاسوب مجاناً</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://googleapis.com" rel="stylesheet">
 </head>
@@ -11,50 +11,91 @@
 
     <header class="navbar">
         <div class="container nav-content">
-            <h1 class="logo">🎮 <span>DZ</span>Games</h1>
-            <nav>
-                <a href="#" class="active" onclick="loadGamesByCategory('all', event)">الكل</a>
-                <a href="#" onclick="loadGamesByCategory('shooter', event)">تصويب وأكشن</a>
-                <a href="#" onclick="loadGamesByCategory('strategy', event)">استراتيجية</a>
-                <a href="#" onclick="loadGamesByCategory('mmorpg', event)">عالم مفتوح</a>
-                <a href="#" onclick="loadGamesByCategory('racing', event)">سباقات</a>
+            <div class="brand">
+                <span class="logo-icon">🎮</span>
+                <h1 class="logo"><span>DZ</span>Games</h1>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="ابحث عن لعبة (سباق، أكشن، ألغاز، GTA...)" onkeyup="searchGames()">
+            </div>
+            <nav class="nav-links">
+                <a href="#" class="active" onclick="filterGames('all', event)">الكل</a>
+                <a href="#" onclick="filterGames('browser', event)">⚡ العب الآن (بدون تحميل)</a>
+                <a href="#" onclick="filterGames('pc-low', event)">💻 ألعاب PC خفيفة</a>
+                <a href="#" onclick="filterGames('pc-pro', event)">🔥 ألعاب PC قوية</a>
             </nav>
         </div>
     </header>
 
-    <section class="hero">
-        <div class="container">
-            <span class="hero-tag">🔥 قاعدة بيانات محدثة تلقائياً لألعاب الحاسوب</span>
-            <h2>اكتشف وحمّل أفضل ألعاب PC مجاناً وبشكل رسمي</h2>
-            <p>تصفح مئات الألعاب الحقيقية مع متطلبات التشغيل الدقيقة وروابط التحميل المباشرة.</p>
-            <div class="search-box">
-                <input type="text" id="searchInput" placeholder="ابحث عن أي لعبة (مثال: Valorant, Overwatch, PUBG...)" onkeyup="searchGames()">
+    <!-- بانر ترحيبي احترافي -->
+    <section class="featured-banner">
+        <div class="container banner-grid">
+            <div class="banner-text">
+                <span class="badge-new">منصة الألعاب العربية الأولى</span>
+                <h2>العب فوراً في متصفحك أو حمّل أقوى ألعاب الحاسوب</h2>
+                <p>مكتبة مختارة بعناية تعمل بدون تقطيع، مع إمكانية اللعب الفوري أونلاين وتفاصيل التشغيل الدقيقة لألعاب الكمبيوتر.</p>
+                <div class="banner-stats">
+                    <div><strong>+100</strong><span>لعبة مختارة</span></div>
+                    <div><strong>مجاني</strong><span>100% للجميع</span></div>
+                    <div><strong>سريع</strong><span>بدون انتظار</span></div>
+                </div>
+            </div>
+            <div class="banner-card" onclick="openGameModal(1)">
+                <img src="https://steamstatic.com" alt="GTA V">
+                <div class="banner-card-overlay">
+                    <span>الأكثر طلباً 🔥</span>
+                    <h3>Grand Theft Auto V</h3>
+                </div>
             </div>
         </div>
     </section>
 
     <main class="container">
-        <div id="loader" class="loader">جاري جلب أحدث الألعاب من السيرفر... ⏳</div>
+        <div class="section-header">
+            <h3 id="sectionTitle">جميع الألعاب المتاحة</h3>
+            <span id="gamesCount" class="count-pill"></span>
+        </div>
         <div id="gamesGrid" class="games-grid"></div>
     </main>
 
-    <!-- نافذة تفاصيل اللعبة ومتطلبات التشغيل -->
+    <!-- قسم تعريفي احترافي أسفل الموقع (مهم لمحركات البحث وشركات الإعلانات) -->
+    <section class="about-section">
+        <div class="container">
+            <h3>ما هو موقع DZGames؟</h3>
+            <p>منصة DZGames تتيح لك الاستمتاع بتجربة لعب فورية مباشرة عبر المتصفح دون الحاجة إلى تثبيت، بالإضافة إلى دليل شامل لأفضل ألعاب الحاسوب (PC) الخفيفة والمتوسطة مع متطلبات التشغيل الدقيقة وروابط التحميل الرسمية الآمنة.</p>
+            <div class="categories-tags">
+                <span onclick="filterGames('browser')">ألعاب المتصفح السريعة</span>
+                <span onclick="filterGames('pc-low')">ألعاب للأجهزة الضعيفة</span>
+                <span onclick="filterGames('action')">ألعاب أكشن وتصويب</span>
+                <span onclick="filterGames('racing')">ألعاب سيارات وسباقات</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- نافذة اللعب الفوري أو تفاصيل التحميل -->
     <div id="gameModal" class="modal">
         <div class="modal-content">
-            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="modal-header">
+                <h3 id="modalTitle">عنوان اللعبة</h3>
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+            </div>
             <div id="modalBody"></div>
         </div>
     </div>
 
     <footer>
-        <div class="container">
-            <p>© 2026 جميع الحقوق محفوظة لموقع DZGames - دليل ألعاب الحاسوب</p>
+        <div class="container footer-content">
+            <p>© 2026 جميع الحقوق محفوظة لمنصة DZGames</p>
+            <div class="footer-links">
+                <a href="#about">من نحن</a>
+                <a href="#privacy">سياسة الخصوصية</a>
+                <a href="#contact">اتصل بنا</a>
+            </div>
         </div>
     </footer>
 
     <!-- كود إعلانات Adsterra الخاص بكِ -->
-    <script data-cfasync="false" src="https://bauval.org/14/1519c5c32b7d7a8a2fcf946b726131a2"></script>
-    
+    <script data-cfasync="false" src="https://bauval.org"></script>
     <script src="script.js"></script>
 </body>
 </html>
