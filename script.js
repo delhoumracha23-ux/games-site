@@ -14,7 +14,7 @@ const gamesDatabase = [
     },
     {
         id: 2,
-        title: "لعبة الشطرنج الاحترافية (العب الآن)",
+        title: "لعبة الشطرنج الذكية (العب الآن)",
         mode: "browser",
         category: ["browser"],
         badge: "⚡ العب أونلاين فوراً",
@@ -37,12 +37,12 @@ const gamesDatabase = [
     },
     {
         id: 4,
-        title: "لعبة 2048 الذكية (العب الآن)",
+        title: "لعبة الألغاز 2048 (العب الآن)",
         mode: "browser",
         category: ["browser"],
         badge: "⚡ العب أونلاين فوراً",
         image: "https://unsplash.com",
-        desc: "لعبة الألغاز والأرقام الشهيرة، ادمج المربعات للوصول إلى الرقم 2048 بأقل عدد حركات.",
+        desc: "لعبة الأرقام والتركيز الشهيرة، ادمج المربعات المتشابهة للوصول إلى الرقم 2048.",
         embedUrl: "https://play2048.co"
     },
     {
@@ -110,7 +110,7 @@ function renderGames(list) {
     countPill.textContent = `${list.length} لعبة`;
     
     if (list.length === 0) {
-        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; padding:40px; color:#94a3b8;">لم يتم العثور على ألعاب مطابقة.</p>';
+        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; padding:40px; color:#c8b6ad;">لم يتم العثور على ألعاب مطابقة.</p>';
         return;
     }
 
@@ -158,12 +158,12 @@ function openGameModal(id) {
     if (game.mode === 'browser') {
         modalBody.innerHTML = `
             <iframe src="${game.embedUrl}" class="game-iframe" allowfullscreen></iframe>
-            <p style="margin-top:12px; color:#94a3b8; font-size:0.9rem;">💡 نصيحة: يمكنك اللعب مباشرة باستخدام لوحة المفاتيح أو الماوس.</p>
+            <p style="margin-top:12px; color:#c8b6ad; font-size:0.9rem;">💡 نصيحة: يمكنك اللعب مباشرة باستخدام لوحة المفاتيح أو الماوس.</p>
         `;
     } else {
         modalBody.innerHTML = `
-            <img src="${game.image}" style="width:100%; height:210px; object-fit:cover; border-radius:12px; margin-bottom:15px;">
-            <p style="color:#cbd5e1; margin-bottom:15px;">${game.desc}</p>
+            <img src="${game.image}" style="width:100%; height:210px; object-fit:cover; border-radius:14px; margin-bottom:15px;">
+            <p style="color:#f3e8e2; margin-bottom:15px;">${game.desc}</p>
             <div class="specs-grid">
                 <div><strong>المعالج (CPU):</strong> ${game.cpu}</div>
                 <div><strong>الذاكرة (RAM):</strong> ${game.ram}</div>
@@ -178,7 +178,23 @@ function openGameModal(id) {
 
 function closeModal() {
     modal.style.display = 'none';
-    modalBody.innerHTML = ''; // إيقاف اللعبة عند إغلاق النافذة
+    modalBody.innerHTML = '';
+}
+
+function openInfoModal(type, e) {
+    if (e) e.preventDefault();
+    modalTitle.textContent = type === 'privacy' ? 'سياسة الخصوصية (Privacy Policy)' :
+                             type === 'terms' ? 'شروط الاستخدام (Terms of Use)' :
+                             'إخلاء المسؤولية وحقوق الملكية (DMCA)';
+                             
+    if (type === 'privacy') {
+        modalBody.innerHTML = '<div class="legal-text"><p>نحن في منصة <strong>RushaGames</strong> نضع خصوصية زوارنا في مقدمة أولوياتنا.</p><p>• <strong>ملفات تعريف الارتباط (Cookies):</strong> يستخدم موقعنا ملفات تعريف الارتباط لتحسين تجربة التصفح وعرض إعلانات ملائمة عبر شركاء الإعلانات المعتمدين.</p><p>• <strong>حماية البيانات:</strong> لا نقوم بجمع أو بيع أو مشاركة أي بيانات شخصية حساسة عن الزوار، ويبقى تواصلك عبر البريد الإلكتروني سرياً تماماً.</p></div>';
+    } else if (type === 'terms') {
+        modalBody.innerHTML = '<div class="legal-text"><p>باستخدامك لمنصة <strong>RushaGames</strong>، فإنك توافق على استخدام الموقع لأغراض الترفيه الشخصي والمعلومات التقنية.</p><p>جميع العلامات التجارية وأغلفة الألعاب المعروضة هي ملك لمطوريها وناشريها الأصليين.</p></div>';
+    } else {
+        modalBody.innerHTML = '<div class="legal-text"><p>تعمل منصة <strong>RushaGames</strong> كدليل تعريفي وتوفيري لألعاب المتصفح المجانية وألعاب الحاسوب.</p><p>نحن نحترم حقوق الملكية الفكرية بشكل كامل؛ لذا لا نستضيف أي ملفات ألعاب مقرصنة على خوادمنا، وجميع روابط التحميل توجه المستخدم مباشرة إلى المتاجر الرسمية (مثل Steam و GOG).</p></div>';
+    }
+    modal.style.display = 'flex';
 }
 
 window.onclick = (e) => { if (e.target === modal) closeModal(); };
