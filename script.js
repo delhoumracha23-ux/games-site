@@ -5,7 +5,8 @@ const gamesData = [
         category: ["low", "action"],
         specLabel: "أجهزة ضعيفة",
         size: "2.5 GB",
-        image: "https://unsplash.com",
+        rating: "9.2",
+        image: "https://steamstatic.com",
         shortDesc: "لعبة تصويب تكتيكية كلاسيكية تدعم اللعب الفردي ضد البوتات بدون إنترنت.",
         fullDesc: "تعتبر من أفضل ألعاب التصويب الخفيفة التي تركز على المهام التكتيكية واقتحام المباني وإنقاذ الرهائن، وتعمل بسلاسة تامة على أضعف الحواسيب.",
         cpu: "Intel Pentium 4 أو ما يعادله",
@@ -19,21 +20,23 @@ const gamesData = [
         category: ["low", "action"],
         specLabel: "أجهزة ضعيفة",
         size: "3.2 GB",
-        image: "https://unsplash.com",
+        rating: "9.4",
+        image: "https://steamstatic.com",
         shortDesc: "قُد فرقة قوات خاصة لاقتحام المنازل والمنشآت وتنفيذ مهام إنقاذ عالية الدقة.",
         fullDesc: "تجربة تكتيكية واقعية بدون إنترنت تتيح لك التخطيط لاقتحام الغرف واستخدام القنابل الصوتية وإعطاء الأوامر لفريقك.",
         cpu: "Intel Pentium 4 2.4 GHz",
         ram: "2 GB RAM",
-        gpu: "NVIDIA GeForce 6600 أو كرت مدمج حديث",
+        gpu: "NVIDIA GeForce 6600 أو كرت مدمج",
         officialLink: "https://gog.com"
     },
     {
         id: 3,
-        title: "Rainbow Six Vegas 2",
+        title: "Tom Clancy's Rainbow Six Vegas 2",
         category: ["medium", "action"],
         specLabel: "أجهزة متوسطة",
         size: "7.0 GB",
-        image: "https://unsplash.com",
+        rating: "8.9",
+        image: "https://steamstatic.com",
         shortDesc: "أكشن وتكتيك من منظور الشخص الأول مع نظام تغطية واقتحام احترافي.",
         fullDesc: "تقدم اللعبة طور قصة كامل وتعاوني، مع إمكانية تخصيص الأسلحة والدروع وتنفيذ عمليات اقتحام منظمة.",
         cpu: "Intel Core 2 Duo 2.4 GHz",
@@ -47,12 +50,43 @@ const gamesData = [
         category: ["medium", "action"],
         specLabel: "أجهزة متوسطة",
         size: "72 GB",
-        image: "https://unsplash.com",
+        rating: "9.6",
+        image: "https://steamstatic.com",
         shortDesc: "عالم مفتوح ضخم ومهام متنوعة وقصة مشوقة لثلاث شخصيات.",
         fullDesc: "واحدة من أشهر ألعاب العالم المفتوح على الإطلاق، توفر حرية كاملة في استكشاف المدينة وقيادة السيارات وتنفيذ المهام.",
         cpu: "Intel Core i5 3470 @ 3.2GHz",
         ram: "8 GB RAM",
         gpu: "NVIDIA GTX 660 2GB",
+        officialLink: "https://steampowered.com"
+    },
+    {
+        id: 5,
+        title: "Left 4 Dead 2",
+        category: ["low", "action"],
+        specLabel: "أجهزة ضعيفة",
+        size: "13 GB",
+        rating: "9.5",
+        image: "https://steamstatic.com",
+        shortDesc: "أكشن وبقاء جماعي أو فردي سريع الإيقاع يعمل بسلاسة على الأجهزة المتواضعة.",
+        fullDesc: "تتيح لك خوض حملات مثيرة للنجاة مع فريقك أو ضد الذكاء الاصطناعي مع تنوع كبير في الأسلحة والخرائط.",
+        cpu: "Pentium 4 3.0GHz",
+        ram: "2 GB RAM",
+        gpu: "128 MB Shader model 2.0",
+        officialLink: "https://steampowered.com"
+    },
+    {
+        id: 6,
+        title: "Euro Truck Simulator 2",
+        category: ["low", "medium"],
+        specLabel: "أجهزة ضعيفة/متوسطة",
+        size: "12 GB",
+        rating: "9.3",
+        image: "https://steamstatic.com",
+        shortDesc: "محاكاة واقعية لقيادة الشاحنات عبر مدن أوروبا وبناء شركتك الخاصة.",
+        fullDesc: "استمتع بتجربة قيادة هادئة وممتعة مع إمكانية تعديل الشاحنات وتطوير مهاراتك بدون الحاجة لاتصال دائم بالإنترنت.",
+        cpu: "Dual core CPU 2.4 GHz",
+        ram: "4 GB RAM",
+        gpu: "GeForce GTS 450 أو ما يعادله",
         officialLink: "https://steampowered.com"
     }
 ];
@@ -64,22 +98,25 @@ const modalBody = document.getElementById('modalBody');
 function renderGames(list) {
     gamesGrid.innerHTML = '';
     if (list.length === 0) {
-        gamesGrid.innerHTML = '<p style="grid-column: 1/-1; text-align:center;">لا توجد ألعاب مطابقة لبحثك.</p>';
+        gamesGrid.innerHTML = '<p style="grid-column: 1/-1; text-align:center; padding: 40px; color: #9ca3af;">لا توجد ألعاب مطابقة لبحثك حالياً.</p>';
         return;
     }
     list.forEach(game => {
         const card = document.createElement('div');
         card.className = 'game-card';
         card.innerHTML = `
-            <img src="${game.image}" alt="${game.title}" class="game-img">
+            <div class="img-wrapper">
+                <span class="rating-badge">⭐ ${game.rating}</span>
+                <img src="${game.image}" alt="${game.title}" class="game-img" loading="lazy">
+            </div>
             <div class="game-info">
                 <div class="badges">
                     <span class="badge badge-spec">${game.specLabel}</span>
-                    <span class="badge badge-size">${game.size}</span>
+                    <span class="badge badge-size">💾 ${game.size}</span>
                 </div>
                 <h3 class="game-title">${game.title}</h3>
                 <p class="game-desc">${game.shortDesc}</p>
-                <button class="btn" onclick="openModal(${game.id})">عرض المتطلبات والرابط</button>
+                <button class="btn" onclick="openModal(${game.id})">التفاصيل ومتطلبات التشغيل</button>
             </div>
         `;
         gamesGrid.appendChild(card);
@@ -111,16 +148,20 @@ function searchGames() {
 function openModal(id) {
     const game = gamesData.find(g => g.id === id);
     modalBody.innerHTML = `
-        <h2>${game.title}</h2>
-        <p style="color:#94a3b8; margin-top:8px;">${game.fullDesc}</p>
+        <img src="${game.image}" alt="${game.title}" style="width:100%; height:200px; object-fit:cover; border-radius:12px; margin-bottom:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h2>${game.title}</h2>
+            <span style="color:#f59e0b; font-weight:bold;">⭐ ${game.rating} / 10</span>
+        </div>
+        <p style="color:#9ca3af; margin-top:10px; font-size:0.95rem;">${game.fullDesc}</p>
         <div class="specs-box">
-            <h4 style="margin-bottom:8px; color:#3b82f6;">متطلبات التشغيل:</h4>
+            <h4>⚙️ الحد الأدنى لمتطلبات التشغيل:</h4>
             <p><strong>المعالج:</strong> ${game.cpu}</p>
             <p><strong>الذاكرة (RAM):</strong> ${game.ram}</p>
             <p><strong>كرت الشاشة:</strong> ${game.gpu}</p>
-            <p><strong>مساحة التخزين:</strong> ${game.size}</p>
+            <p><strong>المساحة المطلوبة:</strong> ${game.size}</p>
         </div>
-        <a href="${game.officialLink}" target="_blank" class="btn" style="background-color:#10b981;">الانتقال لصفحة اللعبة الرسمية / الشراء</a>
+        <a href="${game.officialLink}" target="_blank" class="btn" style="background: linear-gradient(135deg, #10b981, #059669);">الانتقال لصفحة اللعبة الرسمية / الشراء</a>
     `;
     modal.style.display = 'flex';
 }
