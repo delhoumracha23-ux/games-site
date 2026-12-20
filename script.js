@@ -1,5 +1,4 @@
-const steamCdn = "https://steamstatic.com";
-
+const steamCdn = "https://steamstatic.com" + "/steam/apps/";
 const gamesDatabase = [
     {
         id: 1,
