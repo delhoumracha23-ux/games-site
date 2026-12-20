@@ -1,104 +1,39 @@
-const gamesData = [
-    {
-        id: 1,
-        title: "Counter-Strike: Condition Zero",
-        category: ["low", "action"],
-        specLabel: "أجهزة ضعيفة",
-        size: "2.5 GB",
-        rating: "9.2",
-        image: "https://steamstatic.com",
-        shortDesc: "لعبة تصويب تكتيكية كلاسيكية تدعم اللعب الفردي ضد البوتات بدون إنترنت.",
-        fullDesc: "تعتبر من أفضل ألعاب التصويب الخفيفة التي تركز على المهام التكتيكية واقتحام المباني وإنقاذ الرهائن، وتعمل بسلاسة تامة على أضعف الحواسيب.",
-        cpu: "Intel Pentium 4 أو ما يعادله",
-        ram: "1 GB RAM",
-        gpu: "كرت شاشة مدمج 128 MB",
-        officialLink: "https://steampowered.com"
-    },
-    {
-        id: 2,
-        title: "SWAT 4: Gold Edition",
-        category: ["low", "action"],
-        specLabel: "أجهزة ضعيفة",
-        size: "3.2 GB",
-        rating: "9.4",
-        image: "https://steamstatic.com",
-        shortDesc: "قُد فرقة قوات خاصة لاقتحام المنازل والمنشآت وتنفيذ مهام إنقاذ عالية الدقة.",
-        fullDesc: "تجربة تكتيكية واقعية بدون إنترنت تتيح لك التخطيط لاقتحام الغرف واستخدام القنابل الصوتية وإعطاء الأوامر لفريقك.",
-        cpu: "Intel Pentium 4 2.4 GHz",
-        ram: "2 GB RAM",
-        gpu: "NVIDIA GeForce 6600 أو كرت مدمج",
-        officialLink: "https://gog.com"
-    },
-    {
-        id: 3,
-        title: "Tom Clancy's Rainbow Six Vegas 2",
-        category: ["medium", "action"],
-        specLabel: "أجهزة متوسطة",
-        size: "7.0 GB",
-        rating: "8.9",
-        image: "https://steamstatic.com",
-        shortDesc: "أكشن وتكتيك من منظور الشخص الأول مع نظام تغطية واقتحام احترافي.",
-        fullDesc: "تقدم اللعبة طور قصة كامل وتعاوني، مع إمكانية تخصيص الأسلحة والدروع وتنفيذ عمليات اقتحام منظمة.",
-        cpu: "Intel Core 2 Duo 2.4 GHz",
-        ram: "2 GB RAM",
-        gpu: "256 MB DirectX 9.0c",
-        officialLink: "https://steampowered.com"
-    },
-    {
-        id: 4,
-        title: "Grand Theft Auto V",
-        category: ["medium", "action"],
-        specLabel: "أجهزة متوسطة",
-        size: "72 GB",
-        rating: "9.6",
-        image: "https://steamstatic.com",
-        shortDesc: "عالم مفتوح ضخم ومهام متنوعة وقصة مشوقة لثلاث شخصيات.",
-        fullDesc: "واحدة من أشهر ألعاب العالم المفتوح على الإطلاق، توفر حرية كاملة في استكشاف المدينة وقيادة السيارات وتنفيذ المهام.",
-        cpu: "Intel Core i5 3470 @ 3.2GHz",
-        ram: "8 GB RAM",
-        gpu: "NVIDIA GTX 660 2GB",
-        officialLink: "https://steampowered.com"
-    },
-    {
-        id: 5,
-        title: "Left 4 Dead 2",
-        category: ["low", "action"],
-        specLabel: "أجهزة ضعيفة",
-        size: "13 GB",
-        rating: "9.5",
-        image: "https://steamstatic.com",
-        shortDesc: "أكشن وبقاء جماعي أو فردي سريع الإيقاع يعمل بسلاسة على الأجهزة المتواضعة.",
-        fullDesc: "تتيح لك خوض حملات مثيرة للنجاة مع فريقك أو ضد الذكاء الاصطناعي مع تنوع كبير في الأسلحة والخرائط.",
-        cpu: "Pentium 4 3.0GHz",
-        ram: "2 GB RAM",
-        gpu: "128 MB Shader model 2.0",
-        officialLink: "https://steampowered.com"
-    },
-    {
-        id: 6,
-        title: "Euro Truck Simulator 2",
-        category: ["low", "medium"],
-        specLabel: "أجهزة ضعيفة/متوسطة",
-        size: "12 GB",
-        rating: "9.3",
-        image: "https://steamstatic.com",
-        shortDesc: "محاكاة واقعية لقيادة الشاحنات عبر مدن أوروبا وبناء شركتك الخاصة.",
-        fullDesc: "استمتع بتجربة قيادة هادئة وممتعة مع إمكانية تعديل الشاحنات وتطوير مهاراتك بدون الحاجة لاتصال دائم بالإنترنت.",
-        cpu: "Dual core CPU 2.4 GHz",
-        ram: "4 GB RAM",
-        gpu: "GeForce GTS 450 أو ما يعادله",
-        officialLink: "https://steampowered.com"
-    }
-];
-
+let allGames = [];
 const gamesGrid = document.getElementById('gamesGrid');
+const loader = document.getElementById('loader');
 const modal = document.getElementById('gameModal');
 const modalBody = document.getElementById('modalBody');
+
+// رابط Direct Link للربح الإضافي من Adsterra (اختياري: ضعي رابطك المباشر هنا إن وجد)
+const ADSTERRA_DIRECT_LINK = ""; 
+
+async function fetchGames(category = 'all') {
+    loader.style.display = 'block';
+    gamesGrid.innerHTML = '';
+    
+    // استخدام بروكسي CORS مجاني للاتصال بـ FreeToGame API بدون أخطاء
+    const apiUrl = category === 'all' 
+        ? 'https://freetogame.com' 
+        : `https://freetogame.com{category}`;
+        
+    const proxyUrl = `https://allorigins.win{encodeURIComponent(apiUrl)}`;
+
+    try {
+        const response = await fetch(proxyUrl);
+        const data = await response.json();
+        allGames = JSON.parse(data.contents);
+        loader.style.display = 'none';
+        renderGames(allGames.slice(0, 36)); // عرض أول 36 لعبة لسرعة التصفح
+    } catch (error) {
+        loader.innerHTML = 'حدث خطأ في الاتصال بالسيرفر، يرجى تحديث الصفحة.';
+        console.error(error);
+    }
+}
 
 function renderGames(list) {
     gamesGrid.innerHTML = '';
     if (list.length === 0) {
-        gamesGrid.innerHTML = '<p style="grid-column: 1/-1; text-align:center; padding: 40px; color: #9ca3af;">لا توجد ألعاب مطابقة لبحثك حالياً.</p>';
+        gamesGrid.innerHTML = '<p style="grid-column: 1/-1; text-align:center; padding: 40px;">لا توجد ألعاب مطابقة لبحثك.</p>';
         return;
     }
     list.forEach(game => {
@@ -106,64 +41,76 @@ function renderGames(list) {
         card.className = 'game-card';
         card.innerHTML = `
             <div class="img-wrapper">
-                <span class="rating-badge">⭐ ${game.rating}</span>
-                <img src="${game.image}" alt="${game.title}" class="game-img" loading="lazy">
+                <span class="genre-badge">${game.genre}</span>
+                <img src="${game.thumbnail}" alt="${game.title}" class="game-img" loading="lazy">
             </div>
             <div class="game-info">
-                <div class="badges">
-                    <span class="badge badge-spec">${game.specLabel}</span>
-                    <span class="badge badge-size">💾 ${game.size}</span>
-                </div>
                 <h3 class="game-title">${game.title}</h3>
-                <p class="game-desc">${game.shortDesc}</p>
-                <button class="btn" onclick="openModal(${game.id})">التفاصيل ومتطلبات التشغيل</button>
+                <p class="game-desc">${game.short_description}</p>
+                <button class="btn" onclick="openGameDetails(${game.id})">عرض التفاصيل والتحميل</button>
             </div>
         `;
         gamesGrid.appendChild(card);
     });
 }
 
-function filterGames(category, event) {
+function loadGamesByCategory(category, event) {
     if (event) event.preventDefault();
     document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
     if (event) event.target.classList.add('active');
-    
-    if (category === 'all') {
-        renderGames(gamesData);
-    } else {
-        const filtered = gamesData.filter(g => g.category.includes(category));
-        renderGames(filtered);
-    }
+    fetchGames(category);
 }
 
 function searchGames() {
     const query = document.getElementById('searchInput').value.toLowerCase();
-    const filtered = gamesData.filter(g => 
+    const filtered = allGames.filter(g => 
         g.title.toLowerCase().includes(query) || 
-        g.shortDesc.toLowerCase().includes(query)
+        g.genre.toLowerCase().includes(query)
     );
-    renderGames(filtered);
+    renderGames(filtered.slice(0, 36));
 }
 
-function openModal(id) {
-    const game = gamesData.find(g => g.id === id);
-    modalBody.innerHTML = `
-        <img src="${game.image}" alt="${game.title}" style="width:100%; height:200px; object-fit:cover; border-radius:12px; margin-bottom:16px;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h2>${game.title}</h2>
-            <span style="color:#f59e0b; font-weight:bold;">⭐ ${game.rating} / 10</span>
-        </div>
-        <p style="color:#9ca3af; margin-top:10px; font-size:0.95rem;">${game.fullDesc}</p>
-        <div class="specs-box">
-            <h4>⚙️ الحد الأدنى لمتطلبات التشغيل:</h4>
-            <p><strong>المعالج:</strong> ${game.cpu}</p>
-            <p><strong>الذاكرة (RAM):</strong> ${game.ram}</p>
-            <p><strong>كرت الشاشة:</strong> ${game.gpu}</p>
-            <p><strong>المساحة المطلوبة:</strong> ${game.size}</p>
-        </div>
-        <a href="${game.officialLink}" target="_blank" class="btn" style="background: linear-gradient(135deg, #10b981, #059669);">الانتقال لصفحة اللعبة الرسمية / الشراء</a>
-    `;
+async function openGameDetails(id) {
     modal.style.display = 'flex';
+    modalBody.innerHTML = '<p style="text-align:center; padding:30px;">جاري جلب متطلبات التشغيل... ⏳</p>';
+    
+    const detailUrl = `https://freetogame.com{id}`;
+    const proxyUrl = `https://allorigins.win{encodeURIComponent(detailUrl)}`;
+
+    try {
+        const response = await fetch(proxyUrl);
+        const data = await response.json();
+        const game = JSON.parse(data.contents);
+        const req = game.minimum_system_requirements || {};
+
+        modalBody.innerHTML = `
+            <img src="${game.thumbnail}" alt="${game.title}" style="width:100%; height:200px; object-fit:cover; border-radius:12px; margin-bottom:15px;">
+            <h2>${game.title}</h2>
+            <p style="color:#60a5fa; font-size:0.85rem; margin-bottom:10px;">المطور: ${game.developer} | تاريخ الإصدار: ${game.release_date}</p>
+            <p style="color:#9ca3af; font-size:0.92rem; line-height:1.6;">${game.description}</p>
+            
+            <div class="specs-box">
+                <h4 style="color:#10b981; margin-bottom:8px;">⚙️ الحد الأدنى لمتطلبات التشغيل (PC):</h4>
+                <p><strong>نظام التشغيل:</strong> ${req.os || 'Windows 7/10/11'}</p>
+                <p><strong>المعالج:</strong> ${req.processor || 'غير محدد'}</p>
+                <p><strong>الذاكرة (RAM):</strong> ${req.memory || 'غير محدد'}</p>
+                <p><strong>كرت الشاشة:</strong> ${req.graphics || 'غير محدد'}</p>
+                <p><strong>المساحة المطلوبة:</strong> ${req.storage || 'غير محدد'}</p>
+            </div>
+            
+            <a href="${game.game_url}" target="_blank" onclick="triggerAd()" class="btn" style="background: linear-gradient(135deg, #10b981, #059669);">
+                ⬇️ تحميل / لعب مجاناً من الموقع الرسمي
+            </a>
+        `;
+    } catch (error) {
+        modalBody.innerHTML = '<p style="text-align:center; color:#ef4444;">تعذر تحميل تفاصيل اللعبة حالياً.</p>';
+    }
+}
+
+function triggerAd() {
+    if (ADSTERRA_DIRECT_LINK) {
+        window.open(ADSTERRA_DIRECT_LINK, '_blank');
+    }
 }
 
 function closeModal() {
@@ -174,4 +121,5 @@ window.onclick = function(e) {
     if (e.target === modal) closeModal();
 }
 
-renderGames(gamesData);
+// تشغيل جلب الألعاب تلقائياً عند فتح الموقع
+fetchGames('all');
