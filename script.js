@@ -1,4 +1,4 @@
-const steamCdn = "https://steamstatic.com" + "/steam/apps/";
+const steamCdn = "https://cdn.akamai." + "https://steamstatic.com";
 const gamesDatabase = [
     {
         id: 1,
