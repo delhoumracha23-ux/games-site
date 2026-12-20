@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DZGames | العب أونلاين وحمّل أفضل ألعاب الحاسوب مجاناً</title>
+    <meta name="description" content="RushaGames - منصة ألعاب المتصفح الفورية ودليل ألعاب الحاسوب (PC) الخفيفة والمتوسطة مع متطلبات التشغيل الدقيقة.">
+    <title>RushaGames | عالم الألعاب الأنيق للعب الفوري والحاسوب</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://googleapis.com" rel="stylesheet">
 </head>
@@ -11,39 +12,61 @@
 
     <header class="navbar">
         <div class="container nav-content">
-            <div class="brand">
-                <span class="logo-icon">🎮</span>
-                <h1 class="logo"><span>DZ</span>Games</h1>
-            </div>
+            <a href="#" class="brand" onclick="filterGames('all', event)">
+                <!-- شعار مخصص يدمج الفراشة مع يد تحكم الألعاب -->
+                <svg class="custom-logo" width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
+                    <!-- أجنحة الفراشة بألوان النود والمارون -->
+                    <path d="M32 30C24 14 6 10 8 26C9 34 20 36 32 34Z" fill="#7c3638" stroke="#c88a65" stroke-width="2"/>
+                    <path d="M32 30C40 14 58 10 56 26C55 34 44 36 32 34Z" fill="#7c3638" stroke="#c88a65" stroke-width="2"/>
+                    <path d="M32 34C22 36 12 46 18 52C23 56 30 46 32 38Z" fill="#c88a65" opacity="0.85"/>
+                    <path d="M32 34C42 36 52 46 46 52C41 56 34 46 32 38Z" fill="#c88a65" opacity="0.85"/>
+                    <!-- يد تحكم الألعاب في المنتصف -->
+                    <rect x="20" y="25" width="24" height="14" rx="7" fill="#1b1411" stroke="#f3e8e2" stroke-width="2"/>
+                    <path d="M26 30V34M24 32H28" stroke="#c88a65" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="38" cy="30.5" r="1.3" fill="#f3e8e2"/>
+                    <circle cx="40.5" cy="33" r="1.3" fill="#c88a65"/>
+                    <!-- قرون استشعار الفراشة -->
+                    <path d="M30 25C28 19 25 17 23 17" stroke="#f3e8e2" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M34 25C36 19 39 17 41 17" stroke="#f3e8e2" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <div class="logo-text">
+                    <h1 class="logo"><span>Rusha</span>Games</h1>
+                    <span class="logo-sub">ELEVATE YOUR PLAY</span>
+                </div>
+            </a>
+
             <div class="search-bar">
-                <input type="text" id="searchInput" placeholder="ابحث عن لعبة (سباق، أكشن، ألغاز، GTA...)" onkeyup="searchGames()">
+                <input type="text" id="searchInput" placeholder="ابحث عن لعبة (شطرنج، ألغاز، GTA، سباق...)" onkeyup="searchGames()">
             </div>
+
             <nav class="nav-links">
                 <a href="#" class="active" onclick="filterGames('all', event)">الكل</a>
-                <a href="#" onclick="filterGames('browser', event)">⚡ العب الآن (بدون تحميل)</a>
+                <a href="#" onclick="filterGames('browser', event)">⚡ العب الآن (أونلاين)</a>
                 <a href="#" onclick="filterGames('pc-low', event)">💻 ألعاب PC خفيفة</a>
                 <a href="#" onclick="filterGames('pc-pro', event)">🔥 ألعاب PC قوية</a>
             </nav>
         </div>
     </header>
 
-    <!-- بانر ترحيبي احترافي -->
+    <!-- بانر ترحيبي بألوان النود والمارون مع الاقتباس -->
     <section class="featured-banner">
         <div class="container banner-grid">
             <div class="banner-text">
-                <span class="badge-new">منصة الألعاب العربية الأولى</span>
-                <h2>العب فوراً في متصفحك أو حمّل أقوى ألعاب الحاسوب</h2>
-                <p>مكتبة مختارة بعناية تعمل بدون تقطيع، مع إمكانية اللعب الفوري أونلاين وتفاصيل التشغيل الدقيقة لألعاب الكمبيوتر.</p>
+                <span class="badge-new">✨ عالم RushaGames الترفيهي</span>
+                <h2>العب فوراً في متصفحك أو اكتشف أقوى ألعاب الحاسوب</h2>
+                <blockquote class="gaming-quote">
+                    "في عالم الألعاب، لا نعيش حياةً واحدة فحسب، بل نُحلّق بأجنحة الخيال لنخوض ألف مغامرة ومغامرة."
+                </blockquote>
                 <div class="banner-stats">
-                    <div><strong>+100</strong><span>لعبة مختارة</span></div>
-                    <div><strong>مجاني</strong><span>100% للجميع</span></div>
-                    <div><strong>سريع</strong><span>بدون انتظار</span></div>
+                    <div><strong>مجاني</strong><span>بالكامل 100%</span></div>
+                    <div><strong>فوري</strong><span>بدون تثبيت</span></div>
+                    <div><strong>آمن</strong><span>روابط رسمية</span></div>
                 </div>
             </div>
             <div class="banner-card" onclick="openGameModal(1)">
-                <img src="https://steamstatic.com" alt="GTA V">
+                <img src="https://steamstatic.com" alt="Grand Theft Auto V">
                 <div class="banner-card-overlay">
-                    <span>الأكثر طلباً 🔥</span>
+                    <span>اللعبة الأكثر شعبية 🔥</span>
                     <h3>Grand Theft Auto V</h3>
                 </div>
             </div>
@@ -52,27 +75,47 @@
 
     <main class="container">
         <div class="section-header">
-            <h3 id="sectionTitle">جميع الألعاب المتاحة</h3>
+            <h3 id="sectionTitle">مكتبة الألعاب المختارة</h3>
             <span id="gamesCount" class="count-pill"></span>
         </div>
         <div id="gamesGrid" class="games-grid"></div>
     </main>
 
-    <!-- قسم تعريفي احترافي أسفل الموقع (مهم لمحركات البحث وشركات الإعلانات) -->
-    <section class="about-section">
+    <!-- قسم الثقة والمعلومات المتكامل -->
+    <section class="info-hub" id="about">
         <div class="container">
-            <h3>ما هو موقع DZGames؟</h3>
-            <p>منصة DZGames تتيح لك الاستمتاع بتجربة لعب فورية مباشرة عبر المتصفح دون الحاجة إلى تثبيت، بالإضافة إلى دليل شامل لأفضل ألعاب الحاسوب (PC) الخفيفة والمتوسطة مع متطلبات التشغيل الدقيقة وروابط التحميل الرسمية الآمنة.</p>
-            <div class="categories-tags">
-                <span onclick="filterGames('browser')">ألعاب المتصفح السريعة</span>
-                <span onclick="filterGames('pc-low')">ألعاب للأجهزة الضعيفة</span>
-                <span onclick="filterGames('action')">ألعاب أكشن وتصويب</span>
-                <span onclick="filterGames('racing')">ألعاب سيارات وسباقات</span>
+            <div class="info-header">
+                <h3>لماذا يثق اللاعبون في RushaGames؟</h3>
+                <p>منصة مصممة بشغف لتجمع بين بساطة اللعب الفوري ودقة المعلومات التقنية لألعاب الحاسوب.</p>
+            </div>
+            
+            <div class="info-cards-grid">
+                <div class="info-box">
+                    <h4>🦋 تجربة لعب راقية ومنظمة</h4>
+                    <p>نؤمن بأن مواقع الألعاب يجب أن تكون مريحة للعين وسهلة التصفح، بعيداً عن الفوضى والروابط الوهمية المضللة.</p>
+                </div>
+                <div class="info-box">
+                    <h4>⚙️ متطلبات تشغيل دقيقة</h4>
+                    <p>نوضح لك مواصفات المعالج، الذاكرة (RAM)، وكرت الشاشة لكل لعبة حاسوب قبل التحميل لتختار ما يناسب جهازك بدقة.</p>
+                </div>
+                <div class="info-box">
+                    <h4>📩 تواصل مباشر وطلبات الألعاب</h4>
+                    <p>تبحثين عن لعبة معينة أو لديك اقتراح لتطوير المنصة؟ راسلنا مباشرة وسنعمل على إضافتها في أقرب وقت:</p>
+                    <a href="mailto:delhoumracha23@gmail.com" class="email-link">delhoumracha23@gmail.com</a>
+                </div>
+            </div>
+
+            <div class="quick-tags">
+                <span>تصفح سريع:</span>
+                <button onclick="filterGames('browser')">ألعاب المتصفح السريعة</button>
+                <button onclick="filterGames('pc-low')">ألعاب للأجهزة الضعيفة</button>
+                <button onclick="filterGames('action')">ألعاب أكشن وتكتيك</button>
+                <button onclick="filterGames('racing')">ألعاب محاكاة وقيادة</button>
             </div>
         </div>
     </section>
 
-    <!-- نافذة اللعب الفوري أو تفاصيل التحميل -->
+    <!-- نافذة اللعب الفوري أو التفاصيل أو الصفحات القانونية -->
     <div id="gameModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
@@ -85,11 +128,13 @@
 
     <footer>
         <div class="container footer-content">
-            <p>© 2026 جميع الحقوق محفوظة لمنصة DZGames</p>
+            <p>© 2026 جميع الحقوق محفوظة لمنصة <strong>RushaGames</strong> • صُمم بشغف لعشاق الألعاب</p>
             <div class="footer-links">
                 <a href="#about">من نحن</a>
-                <a href="#privacy">سياسة الخصوصية</a>
-                <a href="#contact">اتصل بنا</a>
+                <a href="#" onclick="openInfoModal('privacy', event)">سياسة الخصوصية</a>
+                <a href="#" onclick="openInfoModal('terms', event)">شروط الاستخدام</a>
+                <a href="#" onclick="openInfoModal('dmca', event)">إخلاء المسؤولية</a>
+                <a href="mailto:delhoumracha23@gmail.com">راسلنا</a>
             </div>
         </div>
     </footer>
@@ -97,5 +142,25 @@
     <!-- كود إعلانات Adsterra الخاص بكِ -->
     <script data-cfasync="false" src="https://bauval.org"></script>
     <script src="script.js"></script>
+    <script>
+        function openInfoModal(type, e) {
+            e.preventDefault();
+            const m = document.getElementById('gameModal');
+            const t = document.getElementById('modalTitle');
+            const b = document.getElementById('modalBody');
+            
+            if (type === 'privacy') {
+                t.textContent = 'سياسة الخصوصية (Privacy Policy)';
+                b.innerHTML = '<div class="legal-text"><p>نحن في منصة <strong>RushaGames</strong> نضع خصوصية زوارنا في مقدمة أولوياتنا.</p><p>• <strong>ملفات تعريف الارتباط (Cookies):</strong> يستخدم موقعنا ملفات تعريف الارتباط لتحسين تجربة التصفح وعرض إعلانات ملائمة عبر شركاء الإعلانات المعتمدين.</p><p>• <strong>حماية البيانات:</strong> لا نقوم بجمع أو بيع أو مشاركة أي بيانات شخصية حساسة عن الزوار، ويبقى تواصلك عبر البريد الإلكتروني سرياً تماماً.</p></div>';
+            } else if (type === 'terms') {
+                t.textContent = 'شروط الاستخدام (Terms of Use)';
+                b.innerHTML = '<div class="legal-text"><p>باستخدامك لمنصة <strong>RushaGames</strong>، فإنك توافق على استخدام الموقع لأغراض الترفيه الشخصي والمعلومات التقنية.</p><p>جميع العلامات التجارية وأغلفة الألعاب المعروضة هي ملك لمطوريها وناشريها الأصليين.</p></div>';
+            } else {
+                t.textContent = 'إخلاء المسؤولية وحقوق الملكية (DMCA)';
+                b.innerHTML = '<div class="legal-text"><p>تعمل منصة <strong>RushaGames</strong> كدليل تعريفي وتوفيري لألعاب المتصفح المجانية وألعاب الحاسوب.</p><p>نحن نحترم حقوق الملكية الفكرية بشكل كامل؛ لذا لا نستضيف أي ملفات ألعاب مقرصنة على خوادمنا، وجميع روابط التحميل توجه المستخدم مباشرة إلى المتاجر الرسمية (مثل Steam و GOG).</p></div>';
+            }
+            m.style.display = 'flex';
+        }
+    </script>
 </body>
 </html>
