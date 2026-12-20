@@ -1,3 +1,5 @@
+const steamCdn = "https://steamstatic.com";
+
 const gamesDatabase = [
     {
         id: 1,
@@ -5,7 +7,7 @@ const gamesDatabase = [
         mode: "pc",
         category: ["pc-pro", "action"],
         badge: "تحميل PC • 72 GB",
-        image: "https://steamstatic.com",
+        image: steamCdn + "271590/header.jpg",
         desc: "عالم مفتوح ضخم ومهام أكشن متنوعة وقصة مشوقة لثلاث شخصيات في مدينة لوس سانتوس.",
         cpu: "Intel Core i5 3470 @ 3.2GHz",
         ram: "8 GB RAM",
@@ -18,7 +20,7 @@ const gamesDatabase = [
         mode: "browser",
         category: ["browser"],
         badge: "⚡ العب أونلاين فوراً",
-        image: "https://unsplash.com",
+        image: steamCdn + "1211980/header.jpg",
         desc: "تحدَّ الذكاء الاصطناعي بمستويات صعوبة متعددة مباشرة في متصفحك بدون أي تحميل.",
         embedUrl: "https://chessbase.com"
     },
@@ -28,7 +30,7 @@ const gamesDatabase = [
         mode: "pc",
         category: ["pc-low", "action"],
         badge: "PC خفيفة • 2.5 GB",
-        image: "https://steamstatic.com",
+        image: steamCdn + "80/header.jpg",
         desc: "تصويب تكتيكي كلاسيكي بدون إنترنت ضد البوتات، يعمل بسلاسة على أضعف الأجهزة.",
         cpu: "Intel Pentium 4",
         ram: "1 GB RAM",
@@ -41,7 +43,7 @@ const gamesDatabase = [
         mode: "browser",
         category: ["browser"],
         badge: "⚡ العب أونلاين فوراً",
-        image: "https://unsplash.com",
+        image: steamCdn + "1145360/header.jpg",
         desc: "لعبة الأرقام والتركيز الشهيرة، ادمج المربعات المتشابهة للوصول إلى الرقم 2048.",
         embedUrl: "https://play2048.co"
     },
@@ -51,7 +53,7 @@ const gamesDatabase = [
         mode: "pc",
         category: ["pc-low", "action"],
         badge: "PC خفيفة • 3.2 GB",
-        image: "https://steamstatic.com",
+        image: steamCdn + "1144200/header.jpg",
         desc: "قُد فرقة قوات خاصة لاقتحام المباني وإنقاذ الرهائن بتكتيك واقعي بدون إنترنت.",
         cpu: "Pentium 4 2.4 GHz",
         ram: "2 GB RAM",
@@ -64,7 +66,7 @@ const gamesDatabase = [
         mode: "pc",
         category: ["pc-low", "racing"],
         badge: "PC متوسطة • 12 GB",
-        image: "https://steamstatic.com",
+        image: steamCdn + "227300/header.jpg",
         desc: "محاكاة واقعية لقيادة الشاحنات عبر مدن أوروبا وبناء إمبراطورية النقل الخاصة بك.",
         cpu: "Dual Core CPU 2.4 GHz",
         ram: "4 GB RAM",
@@ -77,7 +79,7 @@ const gamesDatabase = [
         mode: "pc",
         category: ["pc-low", "action"],
         badge: "PC خفيفة • 13 GB",
-        image: "https://steamstatic.com",
+        image: steamCdn + "550/header.jpg",
         desc: "أكشن وبقاء سريع الإيقاع يدعم اللعب الفردي والجماعي مع أداء ممتاز على الأجهزة المتواضعة.",
         cpu: "Pentium 4 3.0GHz",
         ram: "2 GB RAM",
@@ -90,7 +92,7 @@ const gamesDatabase = [
         mode: "pc",
         category: ["pc-low", "action"],
         badge: "PC خفيفة • 7.0 GB",
-        image: "https://steamstatic.com",
+        image: steamCdn + "15120/header.jpg",
         desc: "مهام اقتحام وتغطية تكتيكية مع نظام تخصيص كامل للأسلحة والدروع.",
         cpu: "Intel Core 2 Duo 2.4 GHz",
         ram: "2 GB RAM",
@@ -198,5 +200,9 @@ function openInfoModal(type, e) {
 }
 
 window.onclick = (e) => { if (e.target === modal) closeModal(); };
+
+// تحديث صورة البانر الكبيرة تلقائياً أيضاً
+const bannerImg = document.querySelector('.banner-card img');
+if (bannerImg) bannerImg.src = steamCdn + "271590/header.jpg";
 
 renderGames(gamesDatabase);
