@@ -1,112 +1,186 @@
-let allGames = [];
-const gamesGrid = document.getElementById('gamesGrid');
-const loader = document.getElementById('loader');
+const gamesDatabase = [
+    {
+        id: 1,
+        title: "Grand Theft Auto V",
+        mode: "pc",
+        category: ["pc-pro", "action"],
+        badge: "تحميل PC • 72 GB",
+        image: "https://steamstatic.com",
+        desc: "عالم مفتوح ضخم ومهام أكشن متنوعة وقصة مشوقة لثلاث شخصيات في مدينة لوس سانتوس.",
+        cpu: "Intel Core i5 3470 @ 3.2GHz",
+        ram: "8 GB RAM",
+        gpu: "NVIDIA GTX 660 2GB",
+        link: "https://steampowered.com"
+    },
+    {
+        id: 2,
+        title: "لعبة الشطرنج الاحترافية (العب الآن)",
+        mode: "browser",
+        category: ["browser"],
+        badge: "⚡ العب أونلاين فوراً",
+        image: "https://unsplash.com",
+        desc: "تحدَّ الذكاء الاصطناعي بمستويات صعوبة متعددة مباشرة في متصفحك بدون أي تحميل.",
+        embedUrl: "https://chessbase.com"
+    },
+    {
+        id: 3,
+        title: "Counter-Strike: Condition Zero",
+        mode: "pc",
+        category: ["pc-low", "action"],
+        badge: "PC خفيفة • 2.5 GB",
+        image: "https://steamstatic.com",
+        desc: "تصويب تكتيكي كلاسيكي بدون إنترنت ضد البوتات، يعمل بسلاسة على أضعف الأجهزة.",
+        cpu: "Intel Pentium 4",
+        ram: "1 GB RAM",
+        gpu: "كرت شاشة مدمج 128 MB",
+        link: "https://steampowered.com"
+    },
+    {
+        id: 4,
+        title: "لعبة 2048 الذكية (العب الآن)",
+        mode: "browser",
+        category: ["browser"],
+        badge: "⚡ العب أونلاين فوراً",
+        image: "https://unsplash.com",
+        desc: "لعبة الألغاز والأرقام الشهيرة، ادمج المربعات للوصول إلى الرقم 2048 بأقل عدد حركات.",
+        embedUrl: "https://play2048.co"
+    },
+    {
+        id: 5,
+        title: "SWAT 4: Tactical Edition",
+        mode: "pc",
+        category: ["pc-low", "action"],
+        badge: "PC خفيفة • 3.2 GB",
+        image: "https://steamstatic.com",
+        desc: "قُد فرقة قوات خاصة لاقتحام المباني وإنقاذ الرهائن بتكتيك واقعي بدون إنترنت.",
+        cpu: "Pentium 4 2.4 GHz",
+        ram: "2 GB RAM",
+        gpu: "NVIDIA GeForce 6600 أو مدمج",
+        link: "https://gog.com"
+    },
+    {
+        id: 6,
+        title: "Euro Truck Simulator 2",
+        mode: "pc",
+        category: ["pc-low", "racing"],
+        badge: "PC متوسطة • 12 GB",
+        image: "https://steamstatic.com",
+        desc: "محاكاة واقعية لقيادة الشاحنات عبر مدن أوروبا وبناء إمبراطورية النقل الخاصة بك.",
+        cpu: "Dual Core CPU 2.4 GHz",
+        ram: "4 GB RAM",
+        gpu: "GeForce GTS 450",
+        link: "https://steampowered.com"
+    },
+    {
+        id: 7,
+        title: "Left 4 Dead 2",
+        mode: "pc",
+        category: ["pc-low", "action"],
+        badge: "PC خفيفة • 13 GB",
+        image: "https://steamstatic.com",
+        desc: "أكشن وبقاء سريع الإيقاع يدعم اللعب الفردي والجماعي مع أداء ممتاز على الأجهزة المتواضعة.",
+        cpu: "Pentium 4 3.0GHz",
+        ram: "2 GB RAM",
+        gpu: "128 MB Shader model 2.0",
+        link: "https://steampowered.com"
+    },
+    {
+        id: 8,
+        title: "Rainbow Six Vegas 2",
+        mode: "pc",
+        category: ["pc-low", "action"],
+        badge: "PC خفيفة • 7.0 GB",
+        image: "https://steamstatic.com",
+        desc: "مهام اقتحام وتغطية تكتيكية مع نظام تخصيص كامل للأسلحة والدروع.",
+        cpu: "Intel Core 2 Duo 2.4 GHz",
+        ram: "2 GB RAM",
+        gpu: "256 MB DirectX 9.0c",
+        link: "https://steampowered.com"
+    }
+];
+
+const grid = document.getElementById('gamesGrid');
+const countPill = document.getElementById('gamesCount');
 const modal = document.getElementById('gameModal');
+const modalTitle = document.getElementById('modalTitle');
 const modalBody = document.getElementById('modalBody');
 
-async function fetchGames(category = 'all') {
-    loader.style.display = 'block';
-    gamesGrid.innerHTML = '';
-    
-    const baseApi = 'https://freetogame.com';
-    const apiUrl = category === 'all' ? baseApi : `${baseApi}?category=${category}`;
-    const proxyUrl = `https://allorigins.win{encodeURIComponent(apiUrl)}`;
-
-    try {
-        const response = await fetch(proxyUrl);
-        const data = await response.json();
-        allGames = JSON.parse(data.contents);
-        loader.style.display = 'none';
-        renderGames(allGames.slice(0, 36));
-    } catch (error) {
-        loader.innerHTML = 'تعذر الاتصال بالسيرفر، يرجى تحديث الصفحة.';
-        console.error(error);
-    }
-}
-
 function renderGames(list) {
-    gamesGrid.innerHTML = '';
+    grid.innerHTML = '';
+    countPill.textContent = `${list.length} لعبة`;
+    
     if (list.length === 0) {
-        gamesGrid.innerHTML = '<p style="grid-column: 1/-1; text-align:center; padding: 40px;">لا توجد ألعاب مطابقة لبحثك.</p>';
+        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; padding:40px; color:#94a3b8;">لم يتم العثور على ألعاب مطابقة.</p>';
         return;
     }
+
     list.forEach(game => {
+        const isBrowser = game.mode === 'browser';
         const card = document.createElement('div');
         card.className = 'game-card';
+        card.onclick = () => openGameModal(game.id);
         card.innerHTML = `
-            <div class="img-wrapper">
-                <span class="genre-badge">${game.genre}</span>
-                <img src="${game.thumbnail}" alt="${game.title}" class="game-img" loading="lazy">
+            <div class="card-thumb">
+                <span class="type-badge ${isBrowser ? 'badge-play' : 'badge-pc'}">${game.badge}</span>
+                <img src="${game.image}" alt="${game.title}" loading="lazy">
             </div>
-            <div class="game-info">
-                <h3 class="game-title">${game.title}</h3>
-                <p class="game-desc">${game.short_description}</p>
-                <button class="btn" onclick="openGameDetails(${game.id})">عرض التفاصيل والتحميل</button>
+            <div class="card-body">
+                <h4>${game.title}</h4>
+                <p>${game.desc}</p>
+                <button class="card-btn">${isBrowser ? '▶️ ابدأ اللعب الآن' : '⬇️ المتطلبات والتحميل'}</button>
             </div>
         `;
-        gamesGrid.appendChild(card);
+        grid.appendChild(card);
     });
 }
 
-function loadGamesByCategory(category, event) {
+function filterGames(category, event) {
     if (event) event.preventDefault();
-    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
-    if (event) event.target.classList.add('active');
-    fetchGames(category);
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    if (event && event.target.tagName === 'A') event.target.classList.add('active');
+
+    if (category === 'all') {
+        renderGames(gamesDatabase);
+    } else {
+        renderGames(gamesDatabase.filter(g => g.category.includes(category)));
+    }
 }
 
 function searchGames() {
-    const query = document.getElementById('searchInput').value.toLowerCase();
-    const filtered = allGames.filter(g => 
-        g.title.toLowerCase().includes(query) || 
-        g.genre.toLowerCase().includes(query)
-    );
-    renderGames(filtered.slice(0, 36));
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    renderGames(gamesDatabase.filter(g => g.title.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q)));
 }
 
-async function openGameDetails(id) {
-    modal.style.display = 'flex';
-    modalBody.innerHTML = '<p style="text-align:center; padding:30px;">جاري جلب متطلبات التشغيل... ⏳</p>';
-    
-    const detailUrl = `https://freetogame.com{id}`;
-    const proxyUrl = `https://allorigins.win{encodeURIComponent(detailUrl)}`;
+function openGameModal(id) {
+    const game = gamesDatabase.find(g => g.id === id);
+    modalTitle.textContent = game.title;
 
-    try {
-        const response = await fetch(proxyUrl);
-        const data = await response.json();
-        const game = JSON.parse(data.contents);
-        const req = game.minimum_system_requirements || {};
-
+    if (game.mode === 'browser') {
         modalBody.innerHTML = `
-            <img src="${game.thumbnail}" alt="${game.title}" style="width:100%; height:200px; object-fit:cover; border-radius:12px; margin-bottom:15px;">
-            <h2>${game.title}</h2>
-            <p style="color:#60a5fa; font-size:0.85rem; margin-bottom:10px;">المطور: ${game.developer} | تاريخ الإصدار: ${game.release_date}</p>
-            <p style="color:#9ca3af; font-size:0.92rem; line-height:1.6;">${game.description}</p>
-            
-            <div class="specs-box">
-                <h4 style="color:#10b981; margin-bottom:8px;">⚙️ الحد الأدنى لمتطلبات التشغيل (PC):</h4>
-                <p><strong>نظام التشغيل:</strong> ${req.os || 'Windows 7/10/11'}</p>
-                <p><strong>المعالج:</strong> ${req.processor || 'غير محدد'}</p>
-                <p><strong>الذاكرة (RAM):</strong> ${req.memory || 'غير محدد'}</p>
-                <p><strong>كرت الشاشة:</strong> ${req.graphics || 'غير محدد'}</p>
-                <p><strong>المساحة المطلوبة:</strong> ${req.storage || 'غير محدد'}</p>
-            </div>
-            
-            <a href="${game.game_url}" target="_blank" class="btn" style="background: linear-gradient(135deg, #10b981, #059669);">
-                ⬇️ تحميل / لعب مجاناً من الموقع الرسمي
-            </a>
+            <iframe src="${game.embedUrl}" class="game-iframe" allowfullscreen></iframe>
+            <p style="margin-top:12px; color:#94a3b8; font-size:0.9rem;">💡 نصيحة: يمكنك اللعب مباشرة باستخدام لوحة المفاتيح أو الماوس.</p>
         `;
-    } catch (error) {
-        modalBody.innerHTML = '<p style="text-align:center; color:#ef4444;">تعذر تحميل تفاصيل اللعبة حالياً.</p>';
+    } else {
+        modalBody.innerHTML = `
+            <img src="${game.image}" style="width:100%; height:210px; object-fit:cover; border-radius:12px; margin-bottom:15px;">
+            <p style="color:#cbd5e1; margin-bottom:15px;">${game.desc}</p>
+            <div class="specs-grid">
+                <div><strong>المعالج (CPU):</strong> ${game.cpu}</div>
+                <div><strong>الذاكرة (RAM):</strong> ${game.ram}</div>
+                <div><strong>كرت الشاشة (GPU):</strong> ${game.gpu}</div>
+                <div><strong>نوع النسخة:</strong> ${game.badge}</div>
+            </div>
+            <a href="${game.link}" target="_blank" class="download-btn">الانتقال إلى صفحة اللعبة الرسمية للتحميل</a>
+        `;
     }
+    modal.style.display = 'flex';
 }
 
 function closeModal() {
     modal.style.display = 'none';
+    modalBody.innerHTML = ''; // إيقاف اللعبة عند إغلاق النافذة
 }
 
-window.onclick = function(e) {
-    if (e.target === modal) closeModal();
-}
+window.onclick = (e) => { if (e.target === modal) closeModal(); };
 
-fetchGames('all');
+renderGames(gamesDatabase);
