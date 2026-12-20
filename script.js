@@ -4,18 +4,12 @@ const loader = document.getElementById('loader');
 const modal = document.getElementById('gameModal');
 const modalBody = document.getElementById('modalBody');
 
-// رابط Direct Link للربح الإضافي من Adsterra (اختياري: ضعي رابطك المباشر هنا إن وجد)
-const ADSTERRA_DIRECT_LINK = ""; 
-
 async function fetchGames(category = 'all') {
     loader.style.display = 'block';
     gamesGrid.innerHTML = '';
     
-    // استخدام بروكسي CORS مجاني للاتصال بـ FreeToGame API بدون أخطاء
-    const apiUrl = category === 'all' 
-        ? 'https://freetogame.com' 
-        : `https://freetogame.com{category}`;
-        
+    const baseApi = 'https://freetogame.com';
+    const apiUrl = category === 'all' ? baseApi : `${baseApi}?category=${category}`;
     const proxyUrl = `https://allorigins.win{encodeURIComponent(apiUrl)}`;
 
     try {
@@ -23,9 +17,9 @@ async function fetchGames(category = 'all') {
         const data = await response.json();
         allGames = JSON.parse(data.contents);
         loader.style.display = 'none';
-        renderGames(allGames.slice(0, 36)); // عرض أول 36 لعبة لسرعة التصفح
+        renderGames(allGames.slice(0, 36));
     } catch (error) {
-        loader.innerHTML = 'حدث خطأ في الاتصال بالسيرفر، يرجى تحديث الصفحة.';
+        loader.innerHTML = 'تعذر الاتصال بالسيرفر، يرجى تحديث الصفحة.';
         console.error(error);
     }
 }
@@ -98,18 +92,12 @@ async function openGameDetails(id) {
                 <p><strong>المساحة المطلوبة:</strong> ${req.storage || 'غير محدد'}</p>
             </div>
             
-            <a href="${game.game_url}" target="_blank" onclick="triggerAd()" class="btn" style="background: linear-gradient(135deg, #10b981, #059669);">
+            <a href="${game.game_url}" target="_blank" class="btn" style="background: linear-gradient(135deg, #10b981, #059669);">
                 ⬇️ تحميل / لعب مجاناً من الموقع الرسمي
             </a>
         `;
     } catch (error) {
         modalBody.innerHTML = '<p style="text-align:center; color:#ef4444;">تعذر تحميل تفاصيل اللعبة حالياً.</p>';
-    }
-}
-
-function triggerAd() {
-    if (ADSTERRA_DIRECT_LINK) {
-        window.open(ADSTERRA_DIRECT_LINK, '_blank');
     }
 }
 
@@ -121,5 +109,4 @@ window.onclick = function(e) {
     if (e.target === modal) closeModal();
 }
 
-// تشغيل جلب الألعاب تلقائياً عند فتح الموقع
 fetchGames('all');
